@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5>Confirmar eliminación</h5>
+            </div>
+            <div class="card-body">
+                <p>¿Estás seguro de eliminar la reserva del laboratorio <strong>{{ object.laboratorio }}</strong> del <strong>{{ object.fecha }}</strong>?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger w-100">Sí, eliminar</button>
+                    <a href="{% url 'reserva_lista' %}" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
